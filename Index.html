@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClothesRoom</title>
+  <link rel="icon" href="Иконка.png" type="image/png">
+
+  <style>
+    * { box-sizing: border-box; }
+   body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f6f6f6;
+  color: #222;
+  padding-top: 80px;
+}
+
+header {
+  background: #111;
+  color: #fff;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;        
+  left: 0;
+  width: 100%;     
+  z-index: 1000; 
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2); 
+}
+
+    header {
+      background: #111;
+      color: #fff;
+      padding: 20px 160px 20px 40px; 
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 { margin: 0; font-size: 26px; }
+    nav a {
+      color: #fff;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover { text-decoration: underline; }
+
+    .hero {
+      background: url('https://images.unsplash.com/photo-1521334884684-d80222895322') center/cover no-repeat;
+      height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+    }
+    .hero h2 {
+      font-size: 42px;
+      background: rgba(0,0,0,0.6);
+      padding: 20px 30px;
+      border-radius: 6px;
+    }
+
+    section {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      font-size: 28px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .product {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform .2s;
+    }
+    .product:hover { transform: translateY(-5px); }
+
+    .product img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+    .product-content {
+      padding: 15px;
+    }
+    .product-content h3 { margin: 0 0 10px; }
+    .price { font-weight: bold; font-size: 18px; }
+
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 15px;
+      background: #111;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+    .btn:hover { background: #333; }
+
+    .about {
+      background: #fff;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    footer {
+      background: #111;
+      color: #fff;
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 60px;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    @media(max-width: 768px) {
+      header { flex-direction: column; }
+      .contact { grid-template-columns: 1fr; }
+      .hero h2 { font-size: 28px; }
+    }
+
+    .modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 30px;
+  max-width: 450px;
+  width: 90%;
+  border-radius: 8px;
+  text-align: center;
+  position: relative;
+  animation: fadeIn .3s ease;
+}
+
+.modal-content img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+@keyframes fadeIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+#cartItems {
+  max-height: 300px;
+  overflow-y: auto;
+  margin-bottom: 20px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 5px;
+}
+
+.cart-item span {
+  margin-right: 10px;
+}
+
+#checkoutBtn {
+  width: 100%;
+}
+.floating-cart {
+  position: fixed;   
+  top: 20px;           
+  right: 20px;      
+  background: #111;
+  color: #fff;
+  padding: 10px 15px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+  z-index: 1000;
+  transition: background 0.3s;
+}
+
+.floating-cart:hover {
+  background: #333;
+}
+
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  padding: 6px 12px;
+  border-radius: 30px;
+  font-size: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #111;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+.lang-icon {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.goog-logo-link,
+.goog-te-gadget span {
+  display: none !important;
+}
+
+.goog-te-gadget {
+  color: transparent !important;
+}
+
+.goog-te-combo {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+}
+
+.lang-switch:hover {
+  box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+}
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="lang-switch">
+  <span class="lang-icon">🌐</span>
+  <div id="google_translate_element"></div>
+</div>
+
+  <h1>ClothesRoom</h1>
+  <nav>
+    <a href="about.html">О нас</a>
+    <a href="contact.html">Контакты</a>
+    <a href="#" id="cartBtn" class="floating-cart">🛒 Корзина</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h2>Современная одежда для мужчин и женщин</h2>
+</div>
+
+<!-- Мужская одежда -->
+<section id="catalog">
+  <h2 class="section-title">Каталог одежды для мужчин</h2>
+  <div class="products for man">
+
+<div class="product" data-description="Стильная кожаная куртка из качественной эко-кожи. Отлично подходит для повседневной носки и прохладной погоды.">
+  <img src="Куртка_М.jpg" alt="Куртка мужская" />
+  <div class="product-content">
+    <h3>Кожаная куртка мужская</h3>
+    <p class="price">4 500 сом</p>
+    <a class="btn" href="#">Добавить в корзину</a>
+  </div>
+</div>
+
+<div class="product" data-description="Классическая мужская рубашка, удобная и стильная, подходит для офиса и повседневной носки.">
+  <img src="Рубашка_М.jpg" alt="Рубашка мужская" />
+  <div class="product-content">
+    <h3>Мужская рубашка</h3>
+    <p class="price">3 000 сом</p>
+    <a class="btn" href="#">Добавить в корзину</a>
+  </div>
+</div>
+
+<div class="product" data-description="Мужская футболка из мягкого хлопка. Отличный вариант для летних дней и повседневного образа.">
+  <img src="Футболка_М.jpg" alt="Футболка мужская" />
+  <div class="product-content">
+    <h3>Мужская футболка</h3>
+    <p class="price">800 сом</p>
+    <a class="btn" href="#">Добавить в корзину</a>
+  </div>
+</div>
+
+<div class="product" data-description="Мужские джинсы с классическим кроем, удобные и долговечные, подходят для любого случая.">
+  <img src="Джинсы_М.webp" alt="Джинсы мужская" />
+  <div class="product-content">
+    <h3>Мужские джинсы</h3>
+    <p class="price">1 150 сом</p>
+    <a class="btn" href="#">Добавить в корзину</a>
+  </div>
+</div>
+  </div>
+</section>
+
+<!-- Женская одежда -->
+<section id="catalog">
+  <h2 class="section-title">Каталог одежды для женщин</h2>
+  <div class="products for woman">
+
+<div class="product" data-description="Кожаная женская куртка, современный дизайн, подходит для прохладной погоды и стильного образа.">
+  <img src="Куртка_Ж.webp" alt="Куртка женская" />
+  <div class="product-content">
+    <h3>Кожаная куртка женская</h3>
+    <p class="price">4 200 сом</p>
+    <a class="btn" href="#">Добавить в корзину</a>
+  </div>
+</div>
+
+<div class="product" data-description="Женская рубашка из легкой ткани, идеально подходит для офиса и прогулок.">
+  <img src="Рубашка_Ж.webp" alt="Рубашка женская" />
+  <div class="product-content">
+    <h3>Женская рубашка</h3>
+    <p class="price">3 800 сом</p>
+    <a class="btn" href="#">Добавить в корзину</a>
+  </div>
+</div>
+
+<div class="product" data-description="Женская футболка из мягкого хлопка, комфортная и стильная для повседневной носки.">
+  <img src="Футболка_Ж.webp" alt="Футболка женская" />
+  <div class="product-content">
+    <h3>Женская футболка</h3>
+    <p class="price">750 сом</p>
+    <a class="btn" href="#">Добавить в корзину</a>
+  </div>
+</div>
+
+<div class="product" data-description="Женские джинсы с удобной посадкой и современным фасоном, подходят для любого образа.">
+  <img src="Джинсы_Ж.webp" alt="Джинсы женские" />
+  <div class="product-content">
+    <h3>Женские джинсы</h3>
+    <p class="price">2 600 сом</p>
+    <a class="btn" href="#">Добавить в корзину</a>
+  </div>
+</div>
+  </div>
+</section>
+
+<!-- Мужские аксессуары -->
+<section id="catalog">
+  <h2 class="section-title">Каталог мужских аксессуаров</h2>
+  <div class="products accessories">
+
+   <div class="product" data-description="Мужской ремень из качественной кожи, идеально сочетается с любыми брюками.">
+  <img src="Ремень_М.webp" alt="Ремень мужской"/>
+  <div class="product-content">
+    <h3>Ремень мужской</h3>
+    <p class="price">450 сом</p>
+    <a class="btn" href="#">Добавить в корзину</a>
+  </div>
+</div>
+
+<div class="product" data-description="Мужская сумка из прочной кожи, вместительная и стильная для повседневного использования.">
+  <img src="Сумка_М.webp" alt="Мужская сумка"/>
+  <div class="product-content">
+    <h3>Мужская сумка</h3>
+    <p class="price">7 000 сом</p>
+    <a class="btn" href="#">Добавить в корзину</a>
+  </div>
+</div>
+
+<div class="product" data-description="Мужская шляпа, стильный аксессуар для завершения образа и защиты от солнца.">
+  <img src="Шляпа_М.jpg" alt="Шляпа мужская"/>
+  <div class="product-content">
+    <h3>Шляпа мужская</h3>
+    <p class="price">750 сом</p>
+    <a class="btn" href="#">Добавить в корзину</a>
+  </div>
+</div>
+  </div>
+</section>
+
+<!-- Женские аксессуары -->
+<section id="catalog">
+  <h2 class="section-title">Каталог женских аксессуаров</h2>
+  <div class="products accessories">
+
+<div class="product" data-description="Женский ремень из эко-кожи, идеально подчёркивает фигуру и сочетается с любыми платьями и брюками.">
+  <img src="Ремень_Ж.webp" alt="Ремень женский"/>
+  <div class="product-content">
+    <h3>Ремень женский</h3>
+    <p class="price">590 сом</p>
+    <a class="btn" href="#">Добавить в корзину</a>
+  </div>
+</div>
+
+<div class="product" data-description="Женская сумка, вместительная и стильная, отлично подходит для повседневного использования.">
+  <img src="Сумка_Ж.webp" alt="Женская сумка"/>
+  <div class="product-content">
+    <h3>Женская сумка</h3>
+    <p class="price">3 900 сом</p>
+    <a class="btn" href="#">Добавить в корзину</a>
+  </div>
+</div>
+
+<div class="product" data-description="Женская шляпа, элегантный аксессуар для любого образа, защищает от солнца и завершает стиль.">
+  <img src="Шляпа_Ж.webp" alt="Шляпа женская"/>
+  <div class="product-content">
+    <h3>Шляпа женская</h3>
+    <p class="price">750 сом</p>
+    <a class="btn" href="#">Добавить в корзину</a>
+  </div>
+</div>
+  </div>
+</section>
+
+<!-- Модальное окно вещей -->
+<div id="productModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <img id="modalImg" src="" alt="">
+    <h3 id="modalTitle"></h3>
+    <p class="price" id="modalPrice"></p>
+    <p id="modalDescription"></p>
+    <a href="#" class="btn">Добавить в корзину</a>
+  </div>
+</div>
+
+<!-- Модальное окно корзины -->
+<div id="cartModal" class="modal">
+  <div class="modal-content">
+    <span class="close" id="closeCart">&times;</span>
+    <h2>Корзина</h2>
+    <div id="cartItems"></div>
+    <p><strong>Итого: </strong><span id="cartTotal">0</span> сом</p>
+    <button class="btn" id="checkoutBtn">Оформить заказ</button>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 ClothesRoom. Все права защищены.</p>
+</footer>
+<script src="script.js"></script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
